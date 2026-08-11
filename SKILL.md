@@ -1,24 +1,36 @@
-# SKILL \- Quarterly Building Performance Review
+---
+name: skill-peak-bpr-report
+description: >
+  Generates a quarterly Building Performance Review (BPR) report for a Peak site:
+  analytics overview, operational impact with modelled labor cost avoided,
+  equipment health snapshot and monthly trends, alerts raised vs resolved,
+  assignee leaderboard, and key wins. Use when the user asks for a "BPR",
+  a "quarterly building performance review", a "quarterly site report", or
+  otherwise wants a client-facing quarterly summary of a building's FDD
+  performance for a facilities manager or building owner.
+---
+
+# Quarterly Building Performance Review
 
 ## Sections
 
-1. [Report title](#report-title)  
-2. [Analytics overview](#analytics-overview)  
-3. [Operational impact](#operational-impact)  
-4. [Equipment health snapshot](#equipment-health-snapshot)  
-5. [Monthly equipment health](#monthly-equipment-health)  
-6. [Alerts raised vs resolved](#alerts-raised-vs-resolved)  
-7. [Assignee leaderboard](#assignee-leaderboard)  
+1. [Report title](#report-title)
+2. [Analytics overview](#analytics-overview)
+3. [Operational impact](#operational-impact)
+4. [Equipment health snapshot](#equipment-health-snapshot)
+5. [Monthly equipment health](#monthly-equipment-health)
+6. [Alerts raised vs resolved](#alerts-raised-vs-resolved)
+7. [Assignee leaderboard](#assignee-leaderboard)
 8. [Key wins](#key-wins)
 
-## Report title {#report-title}
+## Report title
 
-* \[Site name\] Quarterly Building Performance Review  
-  Prepared by: \[Partner company name\] \- \[Partner service name\]. Powered by PEAK  
-* Reporting period: \[last 3 months date range\]  
-* Issue date: \[issue date\]
+* [Site name] Quarterly Building Performance Review  
+  Prepared by: [Partner company name] - [Partner service name]. Powered by PEAK
+* Reporting period: [last 3 months date range]
+* Issue date: [issue date]
 
-## Analytics overview {#analytics-overview}
+## Analytics overview
 
 Date: as at issue date
 
@@ -29,28 +41,28 @@ Date: as at issue date
 | Sensors | Total sensors |
 | Rules | Total rules status running |
 
-## Operational impact {#operational-impact}
+## Operational impact
 
 Date: last 3 months vs last 12 month baseline (exclude current month)
 
 | Rating chip | Metric label | Value | Subtitle |
 | :---- | :---- | :---- | :---- |
-| See below equipment score benchmark | \[x.x\]% equipment health maintained | Site equipment health score last 3 months | Up \[x.x\] pp vs \[y.y\]% over the last 12 months |
-| Continuous | \[x\] automated equipment health checks ran 24/7 | Total executions last 3 months | Averaging \[x\] monthly checks across \[y\] scored rules |
-| Modelled | $\[x\] labor cost avoided | See below labor cost avoided model | \[x\] hours and \[y.y\] working days of inspection time |
-| See below alert recovery benchmark  | \[x\] faults resolved with \[x\]% verified recovery | Resolved alerts with current status closed last 3 months filtered by rules running | Median time to resolve of \[x\] days |
+| See below equipment score benchmark | [x.x]% equipment health maintained | Site equipment health score last 3 months | Up [x.x] pp vs [y.y]% over the last 12 months |
+| Continuous | [x] automated equipment health checks ran 24/7 | Total executions last 3 months | Averaging [x] monthly checks across [y] scored rules |
+| Modelled | $[x] labor cost avoided | See below labor cost avoided model | [x] hours and [y.y] working days of inspection time |
+| See below alert recovery benchmark | [x] faults resolved with [x]% verified recovery | Resolved alerts with current status closed last 3 months filtered by rules running | Median time to resolve of [x] days |
 
 **Equipment score benchmark:**
 
 | Rating | Equipment health score |
 | :---- | :---- |
-| Excellent | \>= 99% |
-| Good | \>= 97% |
-| Average | \>= 90% |
-| Poor | \< 90% |
+| Excellent | >= 99% |
+| Good | >= 97% |
+| Average | >= 90% |
+| Poor | < 90% |
 
 **Labor cost avoided model:**  
-Unique rules scored (by priority) last 3 months x annual mins saved per rule x (days in window / 365\) x labor cost per minute.
+Unique rules scored (by priority) last 3 months x annual mins saved per rule x (days in window / 365) x labor cost per minute.
 
 | Priority | Annual checks | Mins per check | Annual mins saved per rule | Labor cost per hour | Annual cost saved per rule |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -62,19 +74,17 @@ Unique rules scored (by priority) last 3 months x annual mins saved per rule x (
 *Footnote:*  
 Each rule replaces a manual inspection at a set frequency by priority: P1 daily at 0.5 mins per check, P2 weekly, P3 monthly, P4-5 quarterly, all at 1 min. Savings prorate that annual effort over the period, valued at $150/hr.
 
-### 
-
 **Alert recovery benchmark:**  
 Recovery rate is alerts resolved in the period with fault status recovered divided by all alerts resolved in the period. Filter for alerts with status closed and rules status running.
 
 | Rating | Recovery rate |
 | :---- | :---- |
-| Excellent | \>= 99% |
-| Good | \>= 95% |
-| Average | \>= 90% |
-| Poor | \< 90% |
+| Excellent | >= 99% |
+| Good | >= 95% |
+| Average | >= 90% |
+| Poor | < 90% |
 
-## Equipment health snapshot {#equipment-health-snapshot}
+## Equipment health snapshot
 
 Date: last complete month vs last 3 months
 
@@ -83,23 +93,23 @@ Date: last complete month vs last 3 months
 | Equipment type | Equipment types with at least one scored rule |
 | Equipment | Total equipment count of that type with a scored rule |
 | Rules | Total scored rules on that type |
-| Last month | Equipment health score, last month by type \[x.x\]% |
-| Last 3 months | Equipment health score, last 3 months by type \[x.x\]% |
-| Chg | Last month minus last 3 months in pp \[x.x\] |
+| Last month | Equipment health score, last month by type [x.x]% |
+| Last 3 months | Equipment health score, last 3 months by type [x.x]% |
+| Chg | Last month minus last 3 months in pp [x.x] |
 
 **Display:**
 
-* Score as a bar on a 0-100 scale with the value beside it  
-* Rating chip beside the score, per equipment score benchmark  
-* Chg signed with a direction glyph. Green up, red down, muted when flat  
-* Equipment and Rules as plain numerals. No bars.  
-* Sort by biggest positive Chg signed then by biggest negative Chg signed  
-* Close with a site row, separated from the sort  
-* Display all equipment types, not a sample  
-* Exclude equipment type BACER or Bacer (System). These are platform health checks  
+* Score as a bar on a 0-100 scale with the value beside it
+* Rating chip beside the score, per equipment score benchmark
+* Chg signed with a direction glyph. Green up, red down, muted when flat
+* Equipment and Rules as plain numerals. No bars.
+* Sort by biggest positive Chg signed then by biggest negative Chg signed
+* Close with a site row, separated from the sort
+* Display all equipment types, not a sample
+* Exclude equipment type BACER or Bacer (System). These are platform health checks
 * Color the rating, not the bar.
 
-## Monthly equipment health {#monthly-equipment-health}
+## Monthly equipment health
 
 Date: last 6 months
 
@@ -109,22 +119,22 @@ Monthly line chart of equipment health score. Auto scale Y axis.
 Chart 2: Site automated health checks  
 Monthly bar chart of total automated rule checks.
 
-## Alerts raised vs resolved {#alerts-raised-vs-resolved}
+## Alerts raised vs resolved
 
 Date: 6 months
 
 Grouped bars by month.
 
-* **Raised**: actions created in the month. Count the alerts linked to each action, or 1 where an action has none, since work was still raised.  
-* **Resolved**: actions resolved in the month, counted the same way.  
+* **Raised**: actions created in the month. Count the alerts linked to each action, or 1 where an action has none, since work was still raised.
+* **Resolved**: actions resolved in the month, counted the same way.
 * **Exclude**: actions marked Not Doing from both series.
 
 **Notes**
 
-* Raised means an alert ticket is triaged into an action ticket, not when the alert ticket was created. Detection is automatic, raising is a human triage decision.  
+* Raised means an alert ticket is triaged into an action ticket, not when the alert ticket was created. Detection is automatic, raising is a human triage decision.
 * Do not filter on rule state. It is a current attribute applied to a historical series.
 
-## Assignee leaderboard {#assignee-leaderboard}
+## Assignee leaderboard
 
 Date: last 6 months
 
@@ -134,39 +144,39 @@ Date: last 6 months
 | Assignee | Action ticket assignee full name |
 | Company | Assignee company name |
 | Resolved | Actions resolved in the period |
-| Completion rate | Resolved / (resolved \+ currently open) \[x\]% |
+| Completion rate | Resolved / (resolved + currently open) [x]% |
 | Open now | Actions currently open, as at issue date |
 
 **Display:**
 
-* Rank by resolved descending, tie-break on completion rate descending  
-* Trophy glyph replaces the rank numeral at \#1. Nothing on \#2 or \#3  
-* Completion rate as a bar on a 0-100 scale with the value beside it  
-* Open now emphasised when non-zero, muted at zero  
-* Resolved and Open now as plain numerals. NO bars  
-* Close with a total row, separated from the rank  
+* Rank by resolved descending, tie-break on completion rate descending
+* Trophy glyph replaces the rank numeral at #1. Nothing on #2 or #3
+* Completion rate as a bar on a 0-100 scale with the value beside it
+* Open now emphasised when non-zero, muted at zero
+* Resolved and Open now as plain numerals. NO bars
+* Close with a total row, separated from the rank
 * Include assignees with zero resolved but open actions. Exclude actions marked as Not Doing
 
-## Key wins {#key-wins}
+## Key wins
 
 Date: last 3 months
 
 Highlight resolved or open actions, written for the facilities manager or building owner.
 
 **Audience:**  
-Written by the partner maintaining the site, delivered to the facilities manager, forwarded by them to the owner. Each win must evidence custodianship: the building is watched, faults are found and fixed, closures are verified rather than asserted. Write from the partner’s side, not the platform’s.
+Written by the partner maintaining the site, delivered to the facilities manager, forwarded by them to the owner. Each win must evidence custodianship: the building is watched, faults are found and fixed, closures are verified rather than asserted. Write from the partner's side, not the platform's.
 
 **Selection:**  
-Read the comment history on each candidate. A win needs a physical or control change described by whoever made it. 
+Read the comment history on each candidate. A win needs a physical or control change described by whoever made it.
 
 Exclude actions resolved by stopping, retuning or ignoring a rule, platform, integration or data mapping work, actions marked as not doing.
 
 **Display:**
 
-* Heading names the outcome and the equipment type and name.  
-* Two to three sentences: what was wrong, what was changed, why it matters  
-* Lead with the building outcome: comfort, reliability, energy, tenant experience  
-* Rank by what the owner cares about. Critical plant over terminal units, permanent fixes over one-off resets  
-* Link the action ticket with PEAK url for quick reference evidence  
-* Where several tickets form one win link them all  
+* Heading names the outcome and the equipment type and name.
+* Two to three sentences: what was wrong, what was changed, why it matters
+* Lead with the building outcome: comfort, reliability, energy, tenant experience
+* Rank by what the owner cares about. Critical plant over terminal units, permanent fixes over one-off resets
+* Link the action ticket with PEAK url for quick reference evidence
+* Where several tickets form one win link them all
 * Where win appears in the equipment health snapshot say so.
