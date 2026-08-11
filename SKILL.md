@@ -11,43 +11,78 @@ disable-model-invocation: true
 
 # Quarterly Building Performance Review
 
+This skill owns **what the numbers mean**. Appearance is owned by `DESIGN.md`,
+assumptions by `MODEL.md`. Don't restate a value those files own, and don't
+specify colours, sizes or spacing here.
+
 ## Sections
 
 1. [Before you start](#before-you-start)
-2. [Report title](#report-title)
-3. [Analytics overview](#analytics-overview)
-4. [Operational impact](#operational-impact)
-5. [Equipment health snapshot](#equipment-health-snapshot)
-6. [Monthly equipment health](#monthly-equipment-health)
-7. [Alerts raised vs resolved](#alerts-raised-vs-resolved)
-8. [Assignee leaderboard](#assignee-leaderboard)
-9. [Key wins](#key-wins)
+2. [Output](#output)
+3. [Report title](#report-title)
+4. [Analytics overview](#analytics-overview)
+5. [Operational impact](#operational-impact)
+6. [Equipment health snapshot](#equipment-health-snapshot)
+7. [Monthly equipment health](#monthly-equipment-health)
+8. [Alerts raised vs resolved](#alerts-raised-vs-resolved)
+9. [Assignee leaderboard](#assignee-leaderboard)
+10. [Key wins](#key-wins)
 
 ## Before you start
 
-Ask the user for the report attribution before pulling any data or generating
-any section. Do not guess these, do not infer them from the site record, and do
-not proceed with placeholders.
+Resolve all four inputs before pulling any data or generating any section. Do not
+guess, do not infer from the site record, and do not proceed with placeholders.
 
-| Input | Used in |
-| :---- | :---- |
-| Partner company name | Report title byline |
-| Partner service name | Report title byline |
+| Input | Source | Used in |
+| :---- | :----- | :------ |
+| Partner company name | `DESIGN.override.md` if declared, else ask | Report title byline |
+| Partner service name | `DESIGN.override.md` if declared, else ask | Report title byline |
+| Site name | Ask if not given | Throughout |
+| Site currency | Site region | Labor cost avoided |
 
-* Ask in a single question with both fields. Use AskUserQuestion where available.
-* If the user has not named the site, ask for that in the same turn.
-* Wait for the answer. Only then start the report.
+* Ask for anything unresolved in a single question. Use AskUserQuestion where available.
+* Read the partner names from `DESIGN.override.md` when it declares them, so a
+  repeat report doesn't re-ask.
+* Check the site currency has a rate row in `MODEL.md`. **If it doesn't, stop and
+  ask for a rate.** Never fall back to the default and never convert between
+  currencies.
+* Wait for the answers. Only then start the report.
+
+## Output
+
+Emit `report.md` first, then render it. Two steps, never one.
+
+`report.md` is the artefact a partner edits — they change a sentence, re-render,
+and nothing else in the document moves. Going straight to a PDF removes that.
+
+* Prose in plain Markdown.
+* Anything with a visual component or a chart in a fenced block: `bpr-metrics`,
+  `bpr-impact`, `bpr-table`, `bpr-chart`. Carry data only — values, labels,
+  ratings — never colours or sizes.
+* A malformed block fails loudly. Never render it unstyled.
+* Write to `reports/<site-slug>-<YYYY-QN>/report.md`.
+
+Read `DESIGN.md` for how each block presents, and `MODEL.md` for the assumption
+values. Choose whatever rendering tools suit the environment, but honour the
+output constraints in the DESIGN.md Do's and Don'ts — A4, vector charts and icons
+where the format allows, no glyph-font icons, greyscale legible, and the
+pagination rules.
 
 ## Report title
 
-* [Site name] Quarterly Building Performance Review  
+* [Site name] Quarterly Building Performance Review
   Prepared by: [Partner company name] - [Partner service name]. Powered by PEAK
 * Reporting period: [last 3 months date range]
 * Issue date: [issue date]
 
+The "Powered by PEAK" line comes from the footer lockup in `DESIGN.override.md`
+and may be empty for a white-label partner.
+
 ## Analytics overview
 
 Date: as at issue date
+
+Block: `bpr-metrics`
 
 | Display metric | Reference |
 | :---- | :---- |
@@ -60,48 +95,28 @@ Date: as at issue date
 
 Date: last 3 months vs last 12 month baseline (exclude current month)
 
-| Rating chip | Metric label | Value | Subtitle |
+Block: `bpr-impact`
+
+| Rating | Metric label | Value | Subtitle |
 | :---- | :---- | :---- | :---- |
-| See below equipment score benchmark | [x.x]% equipment health maintained | Site equipment health score last 3 months | Up [x.x] pp vs [y.y]% over the last 12 months |
+| Per equipment health benchmark | [x.x]% equipment health maintained | Site equipment health score last 3 months | Up [x.x] pp vs [y.y]% over the last 12 months |
 | Continuous | [x] automated equipment health checks ran 24/7 | Total executions last 3 months | Averaging [x] monthly checks across [y] scored rules |
-| Modelled | $[x] labor cost avoided | See below labor cost avoided model | [x] hours and [y.y] working days of inspection time |
-| See below alert recovery benchmark | [x] faults resolved with [x]% verified recovery | Resolved alerts with current status closed last 3 months filtered by rules running | Median time to resolve of [x] days |
+| Modelled | [currency][x] labor cost avoided | Per the labor cost avoided model | [x] hours and [y.y] working days of inspection time |
+| Per alert recovery benchmark | [x] faults resolved with [x]% verified recovery | Resolved alerts with current status closed last 3 months filtered by rules running | Median time to resolve of [x] days |
 
-**Equipment score benchmark:**
+**Recovery rate** is alerts resolved in the period with fault status recovered,
+divided by all alerts resolved in the period. Filter for alerts with status closed
+and rules status running.
 
-| Rating | Equipment health score |
-| :---- | :---- |
-| Excellent | >= 99% |
-| Good | >= 97% |
-| Average | >= 90% |
-| Poor | < 90% |
-
-**Labor cost avoided model:**  
-Unique rules scored (by priority) last 3 months x annual mins saved per rule x (days in window / 365) x labor cost per minute.
-
-| Priority | Annual checks | Mins per check | Annual mins saved per rule | Labor cost per hour | Annual cost saved per rule |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| P1 | 365 | 0.50 | 182.5 | $150 | $456.25 |
-| P2 | 52 | 1.00 | 52.0 | $150 | $130.00 |
-| P3 | 12 | 1.00 | 12.0 | $150 | $30.00 |
-| P4-5 | 4 | 1.00 | 4.0 | $150 | $10.00 |
-
-*Footnote:*  
-Each rule replaces a manual inspection at a set frequency by priority: P1 daily at 0.5 mins per check, P2 weekly, P3 monthly, P4-5 quarterly, all at 1 min. Savings prorate that annual effort over the period, valued at $150/hr.
-
-**Alert recovery benchmark:**  
-Recovery rate is alerts resolved in the period with fault status recovered divided by all alerts resolved in the period. Filter for alerts with status closed and rules status running.
-
-| Rating | Recovery rate |
-| :---- | :---- |
-| Excellent | >= 99% |
-| Good | >= 95% |
-| Average | >= 90% |
-| Poor | < 90% |
+`MODEL.md` owns the labor cost formula, the labour rate, the priority
+frequencies, and both rating ramps. Generate the priority table, the benchmark
+tables and the footnote from it — never restate those numbers here.
 
 ## Equipment health snapshot
 
 Date: last complete month vs last 3 months
+
+Block: `bpr-table type=equipment-health`
 
 | Column | Reference |
 | :---- | :---- |
@@ -112,33 +127,32 @@ Date: last complete month vs last 3 months
 | Last 3 months | Equipment health score, last 3 months by type [x.x]% |
 | Chg | Last month minus last 3 months in pp [x.x] |
 
-**Display:**
+**Rules:**
 
-* Score as a bar on a 0-100 scale with the value beside it
-* Rating chip beside the score, per equipment score benchmark
-* Chg signed with a direction glyph. Green up, red down, muted when flat
-* Equipment and Rules as plain numerals. No bars.
-* Sort by biggest positive Chg signed then by biggest negative Chg signed
-* Close with a site row, separated from the sort
+* Sort by biggest positive Chg signed, then by biggest negative Chg signed
+* Close with a site row, held outside the sort
 * Display all equipment types, not a sample
 * Exclude equipment type BACER or Bacer (System). These are platform health checks
-* Color the rating, not the bar.
+* Rate each score against the equipment health benchmark in `MODEL.md`
 
 ## Monthly equipment health
 
 Date: last 6 months
 
-Chart 1: Site equipment health score  
-Monthly line chart of equipment health score. Auto scale Y axis.
+Block: `bpr-chart`
 
-Chart 2: Site automated health checks  
+Chart 1: Site equipment health score
+Monthly line chart of equipment health score. Auto scale the Y axis — a 0-100
+axis flattens the variation that matters at this range.
+
+Chart 2: Site automated health checks
 Monthly bar chart of total automated rule checks.
 
 ## Alerts raised vs resolved
 
 Date: 6 months
 
-Grouped bars by month.
+Block: `bpr-chart type=grouped-bar`, grouped by month.
 
 * **Raised**: actions created in the month. Count the alerts linked to each action, or 1 where an action has none, since work was still raised.
 * **Resolved**: actions resolved in the month, counted the same way.
@@ -153,6 +167,8 @@ Grouped bars by month.
 
 Date: last 6 months
 
+Block: `bpr-table type=leaderboard`
+
 | Column | Reference |
 | :---- | :---- |
 | Rank | Position by actions resolved |
@@ -162,36 +178,41 @@ Date: last 6 months
 | Completion rate | Resolved / (resolved + currently open) [x]% |
 | Open now | Actions currently open, as at issue date |
 
-**Display:**
+**Rules:**
 
 * Rank by resolved descending, tie-break on completion rate descending
-* Trophy glyph replaces the rank numeral at #1. Nothing on #2 or #3
-* Completion rate as a bar on a 0-100 scale with the value beside it
-* Open now emphasised when non-zero, muted at zero
-* Resolved and Open now as plain numerals. NO bars
-* Close with a total row, separated from the rank
-* Include assignees with zero resolved but open actions. Exclude actions marked as Not Doing
+* Mark rank 1 as the leader. Nothing on 2 or 3
+* Close with a total row, held outside the rank
+* Include assignees with zero resolved but open actions
+* Exclude actions marked as Not Doing
 
 ## Key wins
 
 Date: last 3 months
 
-Highlight resolved or open actions, written for the facilities manager or building owner.
+Highlight resolved or open actions, written for the facilities manager or building
+owner. Plain Markdown, not a block.
 
-**Audience:**  
-Written by the partner maintaining the site, delivered to the facilities manager, forwarded by them to the owner. Each win must evidence custodianship: the building is watched, faults are found and fixed, closures are verified rather than asserted. Write from the partner's side, not the platform's.
+**Audience:**
+Written by the partner maintaining the site, delivered to the facilities manager,
+forwarded by them to the owner. Each win must evidence custodianship: the building
+is watched, faults are found and fixed, closures are verified rather than
+asserted. Write from the partner's side, not the platform's.
 
-**Selection:**  
-Read the comment history on each candidate. A win needs a physical or control change described by whoever made it.
+**Selection:**
+Read the comment history on each candidate. A win needs a physical or control
+change described by whoever made it.
 
-Exclude actions resolved by stopping, retuning or ignoring a rule, platform, integration or data mapping work, actions marked as not doing.
+Exclude actions resolved by stopping, retuning or ignoring a rule, platform,
+integration or data mapping work, and actions marked as not doing.
 
-**Display:**
+**Rules:**
 
-* Heading names the outcome and the equipment type and name.
+* Heading names the outcome and the equipment type and name
 * Two to three sentences: what was wrong, what was changed, why it matters
 * Lead with the building outcome: comfort, reliability, energy, tenant experience
-* Rank by what the owner cares about. Critical plant over terminal units, permanent fixes over one-off resets
-* Link the action ticket with PEAK url for quick reference evidence
-* Where several tickets form one win link them all
-* Where win appears in the equipment health snapshot say so.
+* Rank by what the owner cares about. Critical plant over terminal units,
+  permanent fixes over one-off resets
+* Link the action ticket with its PEAK url as reference evidence
+* Where several tickets form one win, link them all
+* Where a win appears in the equipment health snapshot, say so

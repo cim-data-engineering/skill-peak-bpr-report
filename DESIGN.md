@@ -420,7 +420,10 @@ has that codepoint embedded, and that bet loses silently.
   `error-dark`. Ends solid, middle tinted, every pair clears AA. Never without text.
 - **Tables** — uppercase `label-md` header, `numeric-md` right-aligned, `neutral-25`
   zebra. Summary rows sit behind a rule on `surface-sunken`: they don't participate
-  in the ranking.
+  in the ranking. **Bars appear only on 0–100 values** (health scores, completion
+  rate); counts stay plain numerals, because a bar on an unbounded count implies a
+  scale that doesn't exist. A count that demands attention is emphasised when
+  non-zero and muted at zero.
 - **Score bars** — fixed track, proportional fill, value beside it. **Never
   coloured by rating** — rating is the chip's job. A bar that changes colour makes
   length and hue compete, and length loses.

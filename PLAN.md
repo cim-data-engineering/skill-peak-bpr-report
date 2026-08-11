@@ -53,20 +53,19 @@ override path is the same one partners use and cannot be half-built.
 
 Partner may override:
 
-- `colors.brand`, `colors.brand-dark`, `colors.brand-tint`
-- `typography.*.fontFamily` (whole-stack swap only)
-- `typeScale` — a single multiplier, not 15 independent sizes
+- `colors.primary`, `colors.primary-dark`, `colors.primary-tint`
+- `fontFamilyHeading`, `fontFamilyBody` (whole-stack swaps only)
+- `typeScale` — a single multiplier, not 13 independent sizes
 - logo path, footer lockup text
-- page size (A4 ↔ Letter only)
+- `spacing.page-size` (A4 ↔ Letter only)
 
 Locked in base: type scale relationships, spacing, radius, elevation, table
 anatomy, chart anatomy, and all semantic colours. Semantic colours are locked
 because the report encodes meaning in green-up/red-down and a four-level rating
 ramp; a partner whose brand *is* red would silently break that encoding.
 
-Checks: reject a brand colour within a small colour distance of any semantic
-colour; run `design.md lint` for WCAG contrast on brand-on-white and
-white-on-brand.
+Checks: reject an accent within a small colour distance of any semantic colour;
+run `design.md lint` for WCAG contrast on accent-on-white and white-on-accent.
 
 ## Model assumptions
 
@@ -91,10 +90,10 @@ time-to-fix. Fix-time would be an additional model, not a rename.
 
 ## Steps
 
-1. **`DESIGN.md`** — base theme, brand-neutral, print-first. ← this commit
-2. **`DESIGN.override.md`** — CIM as the worked example. ← this commit
-3. `MODEL.md` + `MODEL.override.md` — assumption defaults and override surface
-4. `SKILL.md` split on the semantic/visual seam. Sort order, row inclusion and
+1. **`DESIGN.md`** — base theme, brand-neutral, print-first. Done
+2. **`DESIGN.override.md`** — CIM as the worked example. Done
+3. `MODEL.md` + `MODEL.override.md` — assumption defaults and override surface. Done
+4. `SKILL.md` split on the semantic/visual seam. Done. Sort order, row inclusion and
    exclusion rules stay; "green up, red down", "trophy at #1", "colour the
    rating not the bar" move into DESIGN.md Components
 5. `report.md` schema — document each `bpr-*` block against its component tokens
