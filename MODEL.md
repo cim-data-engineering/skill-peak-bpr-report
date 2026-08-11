@@ -5,7 +5,9 @@ description: >
   Assumption defaults for the modelled figures in the quarterly BPR report.
   Don't edit this file — put partner changes in MODEL.override.md.
 currency:
-  # Selected by the site's region. No FX conversion — see Rates.
+  # Per-currency defaults selected by the site's region. Never FX-converted:
+  # labour markets don't track exchange rates. No row for the site's currency
+  # means stop and ask, never fall back to the default.
   default: AUD
   rates:
     AUD: { symbol: "$", code: AUD, labourRatePerHour: 150 }
@@ -18,7 +20,7 @@ priorities:
   P2:   { annualChecks: 52,  minsPerCheck: 1.0, frequency: weekly }
   P3:   { annualChecks: 12,  minsPerCheck: 1.0, frequency: monthly }
   P4-5: { annualChecks: 4,   minsPerCheck: 1.0, frequency: quarterly }
-# Locked — not partner-overridable. See Benchmarks.
+# Locked — not partner-overridable, so thresholds stay comparable across partners.
 benchmarks:
   equipmentHealth:
     - { rating: Excellent, min: 99 }
@@ -50,30 +52,6 @@ labourCostAvoided = Σ over priorities (
 stored** — a stored figure silently disagrees with the arithmetic the moment a rate
 changes. At the AUD default: P1 = 182.5 mins = $456.25/yr, then $130.00, $30.00,
 $10.00.
-
-**Limitations, to state rather than hide:**
-
-- A rule scored for part of the window prorates across all of it, slightly
-  overstating. Acceptable at quarterly granularity.
-- Values inspection time avoided only — not time to fix, avoided callouts, or
-  avoided damage. Those are separate models.
-- Assumes the inspection would have happened at that frequency. Generous for P1
-  daily, which is why 0.5 mins per check is set low.
-
-## Rates
-
-**Per-currency defaults, not FX conversions.** Labour markets don't track exchange
-rates — AUD 150 converted to GBP reads as too low to a UK facilities manager. Each
-rate is a locally defensible charge-out figure, held stable, so no lookup and no
-drift between two renders of the same quarter.
-
-If the site's currency has no row, **stop and ask.** Never fall back to the
-default, never convert.
-
-## Benchmarks
-
-**Locked, unlike the rates.** A partner who can move the Excellent threshold can
-flatter their own performance, and cross-partner comparability goes with it.
 
 ## Footnote
 

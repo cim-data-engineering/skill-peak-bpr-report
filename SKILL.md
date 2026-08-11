@@ -59,11 +59,13 @@ and nothing else in the document moves. Going straight to a PDF removes that.
 * Anything with a visual component or a chart in a fenced block: `bpr-metrics`,
   `bpr-impact`, `bpr-table`, `bpr-chart`. Carry data only — values, labels,
   ratings — never colours or sizes.
+* Store only what can't be computed. Change, completion rate, ratings, ranks and
+  totals derive at render so they can't disagree with their own columns.
 * A malformed block fails loudly. Never render it unstyled.
 * Write to `reports/<site-slug>-<YYYY-QN>/report.md`.
 
-Read `DESIGN.md` for how each block presents, and `MODEL.md` for the assumption
-values. Choose whatever rendering tools suit the environment, but honour the
+Read `SCHEMA.md` for the block fields, `DESIGN.md` for how each block presents,
+and `MODEL.md` for the assumption values. Choose whatever rendering tools suit the environment, but honour the
 output constraints in the DESIGN.md Do's and Don'ts — A4, vector charts and icons
 where the format allows, no glyph-font icons, greyscale legible, and the
 pagination rules.

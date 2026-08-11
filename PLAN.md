@@ -96,7 +96,7 @@ time-to-fix. Fix-time would be an additional model, not a rename.
 4. `SKILL.md` split on the semantic/visual seam. Done. Sort order, row inclusion and
    exclusion rules stay; "green up, red down", "trophy at #1", "colour the
    rating not the bar" move into DESIGN.md Components
-5. `report.md` schema — document each `bpr-*` block against its component tokens
+5. `report.md` schema in SCHEMA.md — block fields and their component tokens. Done
 6. Sample render for sign-off against both theme files
 
 ## Deferred
