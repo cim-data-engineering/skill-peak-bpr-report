@@ -15,8 +15,8 @@ render.
 
 ```
 SKILL.md              business logic; emits report.md
-MODEL.md              assumption defaults (ours — don't edit)
-MODEL.override.md     partner assumptions: labour rate, mins per check
+SCHEMA.md             report.md block contract
+MODEL.md              model assumptions: labour rate, mins per check. Edit in place
 DESIGN.md             base theme, brand-neutral (ours — don't edit)
 DESIGN.override.md    partner theme: colours, font, logo, lockup
 assets/
@@ -28,8 +28,14 @@ reports/
     report.pdf        rendered output
 ```
 
-Convention: **`.override.md` is the partner's, everything else is ours.** A skill
-update never clobbers a partner's edits.
+**`DESIGN.override.md` is the partner's, everything else is ours** — a skill update
+never clobbers their theme.
+
+`MODEL.md` deliberately has no override file. It's four numbers and a benchmark
+table, so a second file costs more than it saves; partners edit it in place and
+keep a copy, since a skill update replaces it. DESIGN.md gets the override
+treatment because it's a large shared baseline where the risk is over-reach, not
+where to put a rate.
 
 ## Pipeline
 
@@ -92,7 +98,7 @@ time-to-fix. Fix-time would be an additional model, not a rename.
 
 1. **`DESIGN.md`** — base theme, brand-neutral, print-first. Done
 2. **`DESIGN.override.md`** — CIM as the worked example. Done
-3. `MODEL.md` + `MODEL.override.md` — assumption defaults and override surface. Done
+3. `MODEL.md` — model assumptions, edited in place. No override file. Done
 4. `SKILL.md` split on the semantic/visual seam. Done. Sort order, row inclusion and
    exclusion rules stay; "green up, red down", "trophy at #1", "colour the
    rating not the bar" move into DESIGN.md Components

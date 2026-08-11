@@ -2,12 +2,10 @@
 version: 1
 name: BPR Model Defaults
 description: >
-  Assumption defaults for the modelled figures in the quarterly BPR report.
-  Don't edit this file — put partner changes in MODEL.override.md.
+  Assumptions behind the modelled figures in the quarterly BPR report. Edit the
+  values here to match your operation. Note a skill update replaces this file, so
+  keep a copy of your changes.
 currency:
-  # Per-currency defaults selected by the site's region. Never FX-converted:
-  # labour markets don't track exchange rates. No row for the site's currency
-  # means stop and ask, never fall back to the default.
   default: AUD
   rates:
     AUD: { symbol: "$", code: AUD, labourRatePerHour: 150 }
@@ -20,7 +18,6 @@ priorities:
   P2:   { annualChecks: 52,  minsPerCheck: 1.0, frequency: weekly }
   P3:   { annualChecks: 12,  minsPerCheck: 1.0, frequency: monthly }
   P4-5: { annualChecks: 4,   minsPerCheck: 1.0, frequency: quarterly }
-# Locked — not partner-overridable, so thresholds stay comparable across partners.
 benchmarks:
   equipmentHealth:
     - { rating: Excellent, min: 99 }
@@ -65,16 +62,21 @@ Generated from this file, so it can't contradict the arithmetic:
 
 Same for the priority table and both benchmark tables.
 
-## What a partner may override
+## What you may change
 
 | Key | Notes |
 | :-- | :---- |
-| `currency.rates.<CODE>.labourRatePerHour` | Their charge-out rate |
-| `currency.rates.<CODE>` | A new currency row, all fields required |
-| `priorities.<P>.annualChecks` | Frequency they actually run |
-| `priorities.<P>.minsPerCheck` | Time that check takes them |
+| `currency.rates.<CODE>.labourRatePerHour` | Your charge-out rate |
+| `currency.rates.<CODE>` | A new currency row — `symbol`, `code` and rate all required |
+| `priorities.<P>.annualChecks` | The frequency you actually inspect at |
+| `priorities.<P>.minsPerCheck` | How long that check takes you |
 
-Locked: `benchmarks` and the formula. Any other key is rejected at build time.
+Set `frequency` alongside `annualChecks` — the footnote quotes it in words, and a
+mismatch means claiming "weekly" over a fortnightly number.
 
-Whatever a partner sets is what the footnote discloses — the model is an argument
-made in public.
+**Leave `benchmarks` alone.** Rating thresholds are locked so results stay
+comparable across partners; a movable Excellent threshold is a partner grading
+their own homework.
+
+Whatever you set is what the footnote discloses — the model is an argument made in
+public, so set a rate you'd defend to the building owner.
