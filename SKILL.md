@@ -107,22 +107,19 @@ Block: `bpr-impact`
 | Per equipment health benchmark | [x.x]% equipment health maintained | Site equipment health score last 3 months | Up [x.x] pp vs [y.y]% over the last 12 months |
 | Continuous | [x] automated equipment health checks ran 24/7 | Total executions last 3 months | Averaging [x] monthly checks across [y] scored rules |
 | Modelled | [currency][x] labor cost avoided | Per the labor cost avoided model | [x] hours and [y.y] working days of inspection time |
-| Per alert recovery benchmark | [x] faults resolved with [x]% verified recovery | Resolved alerts with current status closed last 3 months filtered by rules running | Median time to resolve of [x] days |
+| Per alert recovery benchmark | [x] faults resolved with [x]% verified recovery | Alerts with status closed on running rules, resolved in the last 3 months | Median time to resolve of [x] days |
 
 **Recovery rate** is alerts resolved in the period with fault status recovered,
-divided by all alerts resolved in the period. Filter for alerts with status closed
-and rules status running.
+divided by all alerts resolved in the period. Filter to status closed.
+
+**Never count an alert whose rule state is not running.** This applies to every
+section that counts alerts. A stopped rule cannot record a recovery, so including
+one reports rule housekeeping as unverified work.
 
 **Median time to resolve** is the linked action ticket's creation to resolution.
-Not the alert ticket — alerts persist across re-faults, so their age measures
-ticket longevity. Not the alert's last fault transition either: it is a current
-attribute on a historical series and can post-date the resolution, giving a
-negative duration.
-
-Three sections count resolved work differently, so the totals will differ widely.
-Label each: this row counts alert tickets over 3 months filtered to rules running;
-the chart counts linked alerts over 6 months unfiltered; the leaderboard counts
-action tickets over 6 months.
+Not the alert ticket, alerts persist across re-faults, so their age measures ticket
+longevity, and the alert's last fault transition can post-date the resolution and
+give a negative duration.
 
 `MODEL.md` owns the labor cost formula, the labour rate, the priority
 frequencies, and both rating ramps. Generate the priority table, the benchmark
@@ -172,13 +169,14 @@ Block: `bpr-chart type=grouped-bar`, grouped by month.
 
 * **Raised**: actions created in the month. Count the alerts linked to each action, or 1 where an action has none, since work was still raised.
 * **Resolved**: actions resolved in the month, counted the same way.
+* **Filter**: count only linked alerts whose rule state is running. An action with no linked alert has no rule state and counts as 1.
 * **Exclude**: actions marked Not Doing, and actions on equipment type BACER or
   Bacer (System), from both series. BACER is platform health, not building work.
 
 **Notes**
 
 * Raised means an alert ticket is triaged into an action ticket, not when the alert ticket was created. Detection is automatic, raising is a human triage decision.
-* Do not filter on rule state. It is a current attribute applied to a historical series.
+* The leaderboard counts **actions** and is not rule-filtered — a technician's throughput shouldn't change because someone later stopped a rule.
 
 ## Assignee leaderboard
 
