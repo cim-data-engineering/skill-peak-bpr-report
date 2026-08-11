@@ -26,7 +26,6 @@ spacing:
 components:
   logo-lockup:
     src: assets/logo.svg
-    height: 9mm
   footer-lockup:
     text: Powered by PEAK
 ---

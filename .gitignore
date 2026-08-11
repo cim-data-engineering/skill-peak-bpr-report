@@ -3,3 +3,6 @@ reports/
 
 # Partner font files
 assets/fonts/
+
+# Local render output — real site data, never commit.
+output/
