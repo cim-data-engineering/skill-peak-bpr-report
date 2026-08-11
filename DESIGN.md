@@ -6,14 +6,15 @@ description: >
   by design — identity comes from DESIGN.override.md. Don't edit this file to brand
   a report.
 typeScale: 1.0
-# Office-safe pairing. Every fallback is metric-compatible with the one before it,
-# so pagination doesn't shift between machines. A partner may swap either or both.
-fontFamilyHeading: "Cambria, Caladea, Georgia, serif"
-fontFamilyBody: "Arial, Liberation Sans, Helvetica, sans-serif"
+# One family, office-safe. Hierarchy comes from weight, size and tracking — never
+# from a second typeface. A partner theme swaps this single token.
+fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
 colors:
   # ---- Accent placeholders. The only colours a partner theme replaces. ----
   primary: "#33415c"
   primary-dark: "#1f2836"
+  primary-deep: "#141a24"
+  primary-200: "#9aa7bd"
   primary-tint: "#eef1f5"
 
   # ---- Neutral ramp. Locked. ----
@@ -53,6 +54,11 @@ colors:
   outline-strong: "{colors.neutral-300}"
   hairline: "{colors.neutral-100}"
 
+  masthead: "{colors.primary-deep}"
+  on-masthead: "{colors.white}"
+  on-masthead-muted: "{colors.primary-200}"
+  surface-tinted: "{colors.neutral-25}"
+
   # ---- Data display ----
   bar-track: "{colors.neutral-100}"
   bar-fill: "{colors.primary}"
@@ -64,79 +70,98 @@ colors:
   chart-label: "{colors.neutral-500}"
 typography:
   display:
-    fontFamily: "Cambria, Caladea, Georgia, serif"
-    fontSize: 34px
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 40px
     fontWeight: 700
+    lineHeight: 1.04
+    letterSpacing: -0.022em
+  display-sub:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 20px
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: -0.01em
-  metric-display:
+  eyebrow:
     fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 30px
+    fontSize: 10px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.18em
+  section-label:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 12px
     fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: 1.2
+    letterSpacing: 0.15em
+  section-note:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 12.5px
+    fontWeight: 400
+    lineHeight: 1.5
+  figure:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 1.2
     letterSpacing: -0.02em
     fontFeature: "tnum"
-  headline-lg:
-    fontFamily: "Cambria, Caladea, Georgia, serif"
-    fontSize: 21px
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: -0.005em
-  headline-md:
-    fontFamily: "Cambria, Caladea, Georgia, serif"
-    fontSize: 16px
-    fontWeight: 700
-    lineHeight: 1.35
-  headline-sm:
-    fontFamily: "Cambria, Caladea, Georgia, serif"
-    fontSize: 14px
-    fontWeight: 700
-    lineHeight: 1.4
-  body-lg:
+  figure-label:
     fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 15px
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.4
+  spec-value:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: -0.02em
+    fontFeature: "tnum"
+  meta-key:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 9.5px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.14em
+  meta-value:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.35
+  data:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 12.5px
+    fontWeight: 400
+    lineHeight: 1.4
+    fontFeature: "tnum"
+  data-strong:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 12.5px
+    fontWeight: 600
+    lineHeight: 1.4
+    fontFeature: "tnum"
+  table-header:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 9.5px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: 0.1em
+  tag:
+    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
+    fontSize: 9px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.1em
   body-md:
     fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 14px
+    fontSize: 13.5px
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.62
   body-sm:
     fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.5
-  label-lg:
-    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: 0.01em
-  label-md:
-    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 11px
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: 0.05em
-  label-sm:
-    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 10px
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: 0.07em
-  numeric-md:
-    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 1.5
-    fontFeature: "tnum"
-  numeric-lg:
-    fontFamily: "Arial, Liberation Sans, Helvetica, sans-serif"
-    fontSize: 17px
-    fontWeight: 600
-    lineHeight: 1.3
-    fontFeature: "tnum"
 rounded:
   none: 0px
   sm: 3px
@@ -163,6 +188,12 @@ spacing:
   bar-width: 76px
   chart-height: 180px
   chart-gap: 20px
+  section-pad-x: 22mm
+  section-pad-y: 12mm
+  masthead-pad-x: 22mm
+  masthead-pad-y: 14mm
+  meta-gap: 26px
+  rule-ink: 2px
   # ---- Print geometry. In spacing so the dimensions survive token export;
   # page-size and page-columns are non-dimension and are dropped by exporters. ----
   page-size: A4
@@ -177,48 +208,60 @@ spacing:
   page-columns: 1
   page-hairline-weight: 0.5pt
 components:
-  report-title:
+  masthead:
+    backgroundColor: "{colors.masthead}"
+    textColor: "{colors.on-masthead}"
+    padding: "{spacing.masthead-pad-y} {spacing.masthead-pad-x}"
+  masthead-eyebrow:
+    typography: "{typography.eyebrow}"
+    textColor: "{colors.on-masthead-muted}"
+  masthead-title:
     typography: "{typography.display}"
-    textColor: "{colors.on-surface-strong}"
-  report-byline:
-    typography: "{typography.body-lg}"
+    textColor: "{colors.on-masthead}"
+  masthead-sub:
+    typography: "{typography.display-sub}"
+    textColor: "{colors.on-masthead-muted}"
+  meta-key:
+    typography: "{typography.meta-key}"
+    textColor: "{colors.on-masthead-muted}"
+  meta-value:
+    typography: "{typography.meta-value}"
+    textColor: "{colors.on-masthead}"
+  section:
+    backgroundColor: "{colors.surface}"
+    padding: "{spacing.section-pad-y} {spacing.section-pad-x}"
+  section-tinted:
+    backgroundColor: "{colors.surface-tinted}"
+  section-label:
+    typography: "{typography.section-label}"
+    textColor: "{colors.primary}"
+  section-note:
+    typography: "{typography.section-note}"
     textColor: "{colors.on-surface-muted}"
-  report-meta:
-    typography: "{typography.label-lg}"
+  spec-key:
+    typography: "{typography.meta-key}"
     textColor: "{colors.on-surface-muted}"
-  section-heading:
-    typography: "{typography.headline-lg}"
+  spec-value:
+    typography: "{typography.spec-value}"
     textColor: "{colors.on-surface-strong}"
-  accent-rule:
-    backgroundColor: "{colors.primary}"
-    height: 2px
-  callout:
-    backgroundColor: "{colors.primary-tint}"
-    textColor: "{colors.primary-dark}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.card-padding}"
-  metric-tile:
-    backgroundColor: "{colors.surface-sunken}"
-    textColor: "{colors.on-surface-strong}"
-    typography: "{typography.numeric-lg}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.card-padding}"
-  metric-tile-label:
-    typography: "{typography.label-md}"
-    textColor: "{colors.on-surface-muted}"
-  impact-value:
-    typography: "{typography.metric-display}"
-    textColor: "{colors.on-surface-strong}"
-  impact-label:
-    typography: "{typography.headline-sm}"
-    textColor: "{colors.on-surface}"
-  impact-subtitle:
+  spec-unit:
     typography: "{typography.body-sm}"
     textColor: "{colors.on-surface-muted}"
+  figure:
+    typography: "{typography.figure}"
+    textColor: "{colors.on-surface-strong}"
+  figure-label:
+    typography: "{typography.figure-label}"
+    textColor: "{colors.on-surface}"
+  delta:
+    typography: "{typography.data}"
+    textColor: "{colors.primary}"
+  delta-warn:
+    typography: "{typography.data}"
+    textColor: "{colors.warning-dark}"
   rating-chip:
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.sm}"
     padding: "{spacing.chip-y} {spacing.chip-x}"
   rating-chip-excellent:
     backgroundColor: "{colors.success-dark}"
@@ -236,52 +279,40 @@ components:
     backgroundColor: "{colors.neutral-100}"
     textColor: "{colors.neutral-600}"
   data-table-header:
-    typography: "{typography.label-md}"
+    typography: "{typography.table-header}"
     textColor: "{colors.on-surface-secondary}"
-    backgroundColor: "{colors.surface}"
+  data-table-header-rule:
+    backgroundColor: "{colors.on-surface-strong}"
+    height: "{spacing.rule-ink}"
   data-table-cell:
     typography: "{typography.body-md}"
     textColor: "{colors.on-surface}"
     padding: "{spacing.table-cell-y} {spacing.table-cell-x}"
   data-table-cell-numeric:
-    typography: "{typography.numeric-md}"
+    typography: "{typography.data}"
     textColor: "{colors.on-surface}"
-  data-table-row-alt:
-    backgroundColor: "{colors.neutral-25}"
   data-table-rule:
     backgroundColor: "{colors.hairline}"
     height: 0.5pt
-  data-table-outline:
-    backgroundColor: "{colors.outline}"
-    height: 0.5pt
-  data-table-summary-row:
-    typography: "{typography.label-lg}"
+  data-table-total-row:
+    typography: "{typography.data-strong}"
     textColor: "{colors.on-surface-strong}"
-    backgroundColor: "{colors.surface-sunken}"
-  container-outline:
-    backgroundColor: "{colors.outline-strong}"
-    height: 0.5pt
-  score-bar-track:
-    backgroundColor: "{colors.bar-track}"
-    rounded: "{rounded.full}"
-    height: "{spacing.bar-height}"
-    width: "{spacing.bar-width}"
-  score-bar-fill:
-    backgroundColor: "{colors.bar-fill}"
-    rounded: "{rounded.full}"
-    height: "{spacing.bar-height}"
-  delta-up:
-    textColor: "{colors.success-dark}"
-    typography: "{typography.numeric-md}"
-  delta-down:
-    textColor: "{colors.error-dark}"
-    typography: "{typography.numeric-md}"
-  delta-flat:
-    textColor: "{colors.on-surface-muted}"
-    typography: "{typography.numeric-md}"
-  rank-medal:
+  data-flag:
     textColor: "{colors.warning-dark}"
-    size: 13px
+    typography: "{typography.data-strong}"
+  data-zero:
+    textColor: "{colors.neutral-400}"
+    typography: "{typography.data}"
+  data-positive:
+    textColor: "{colors.primary}"
+    typography: "{typography.data}"
+  note:
+    typography: "{typography.section-note}"
+    textColor: "{colors.on-surface-muted}"
+    padding: "{spacing.sm}"
+  note-rule:
+    backgroundColor: "{colors.outline}"
+    width: 2px
   chart-frame:
     height: "{spacing.chart-height}"
     backgroundColor: "{colors.surface}"
@@ -299,10 +330,13 @@ components:
     backgroundColor: "{colors.chart-axis}"
     height: 0.5pt
   chart-axis-label:
-    typography: "{typography.label-sm}"
+    typography: "{typography.tag}"
     textColor: "{colors.chart-label}"
+  legend-label:
+    typography: "{typography.body-sm}"
+    textColor: "{colors.on-surface-muted}"
   win-heading:
-    typography: "{typography.headline-md}"
+    typography: "{typography.meta-value}"
     textColor: "{colors.on-surface-strong}"
   win-body:
     typography: "{typography.body-md}"
@@ -313,17 +347,15 @@ components:
   footnote:
     typography: "{typography.body-sm}"
     textColor: "{colors.on-surface-muted}"
-  page-header:
-    typography: "{typography.label-md}"
-    textColor: "{colors.on-surface-muted}"
   page-footer:
-    typography: "{typography.label-sm}"
+    typography: "{typography.tag}"
     textColor: "{colors.on-surface-muted}"
   logo-lockup:
     height: 9mm
   footer-lockup:
-    typography: "{typography.label-sm}"
+    typography: "{typography.tag}"
     textColor: "{colors.on-surface-muted}"
+
 ---
 
 ## Brand & Style
@@ -355,24 +387,19 @@ mid-tone. `success` on `success-tint` is 2.49:1 and fails AA.
 
 ## Typography
 
-Cambria headings, Arial everywhere else — both ubiquitous in Windows, macOS and
-Office, so nothing is embedded or downloaded. The serif/sans split separates
-narrative from data without relying on weight.
+**One family, sixteen levels.** Hierarchy comes from weight, size, tracking and case
+— never from a second typeface. A partner swaps the single `fontFamily` token and
+nothing else moves.
 
-**Fallbacks are metric-compatible, not just similar** — Caladea for Cambria,
-Liberation Sans for Arial. Same advance widths means line breaks land in the same
-place, so pagination doesn't move on a renderer missing the first choice. This is
-why the pairing isn't Georgia: equally available, but no metric-compatible
-substitute exists.
+Arial by default: universally present, and metric-compatible with Liberation Sans so
+pagination holds on a Linux renderer. Weights do the work — 700 for the masthead
+title and figures, 600 for section labels and totals, 400 for body and data.
 
-**Numerals stay in the sans**, including `metric-display`. Arial's digits are
-uniform-width by construction; `tnum` is declared so a fallback still aligns.
-Georgia would have been worse than a width mismatch — it ships old-style figures
-that won't align in a column at all.
+Three levels carry `tnum` and every level forces lining figures, because a fallback
+family may default to old-style numerals that will not align in a column.
 
-Labels are the only uppercase, always with positive tracking, never in the serif.
-Sizes are px against a 96dpi reference (1px ≈ 0.75pt) because the spec admits px,
-em and rem but not pt. Partners scale with `typeScale`, never per level.
+Sizes are px against a 96dpi reference (1px ≈ 0.75pt); the spec admits px, em and rem
+but not pt. Partners scale with `typeScale`, never per level.
 
 ## Layout
 
@@ -411,46 +438,54 @@ has that codepoint embedded, and that bet loses silently.
 
 ## Components
 
-- **Metric tiles** — four equal tiles, caption above value, no icons or bars.
-  Establishing facts, not performance.
-- **Impact rows** — chip *before* the value, so the verdict lands before the
-  number. `metric-display` is the largest type after the title.
-- **Rating chips** — a fill ladder, not four flat tints: Excellent solid
-  `success-dark`, Good `success-tint`, Average `warning-tint`, Poor solid
-  `error-dark`. Ends solid, middle tinted, every pair clears AA. Never without text.
-- **Tables** — uppercase `label-md` header, `numeric-md` right-aligned, `neutral-25`
-  zebra. Summary rows sit behind a rule on `surface-sunken`: they don't participate
-  in the ranking. **Bars appear only on 0–100 values** (health scores, completion
-  rate); counts stay plain numerals, because a bar on an unbounded count implies a
-  scale that doesn't exist. A count that demands attention is emphasised when
-  non-zero and muted at zero.
-- **Score bars** — fixed track, proportional fill, value beside it. **Never
-  coloured by rating** — rating is the chip's job. A bar that changes colour makes
-  length and hue compete, and length loses.
-- **Deltas** — sign, direction mark, and colour. All three, always.
-- **Charts** — gridlines on the value axis only. No borders, no legend for a single
-  series, no data labels where an axis already says it. Grouped series differ in
-  luminance as well as hue so the pair survives greyscale. Vector where the format
-  permits.
-- **Key wins** — heading, two to three sentences, a link. No card, no fill; wins
-  read as prose.
+**Masthead.** Dark `masthead` panel: mono-tracked eyebrow, the site name at
+`display`, the city beneath, then a labelled key/value strip — reporting period,
+comparison basis, preparer, issue date. Dates live here as labelled fields, not
+buried in a byline. Partner logo sits opposite, reversed out.
+
+**Sections.** `h2` is a *quiet* label — small, uppercase, tracked, in the accent
+colour — followed by a one-line scope note naming the window and the basis. The
+figures are the loud thing on the page, not the headings. Sections alternate white
+and `surface-tinted` to separate them without rules.
+
+**Spec strip.** Establishing facts in a divided grid under a 2px ink rule: mono key
+above a `spec-value` figure, unit in small muted text.
+
+**Impact rows.** Rating chip in a fixed column, then the figure and its label on one
+line — `98.8%` at `figure` weight against *equipment health maintained* at
+`figure-label` — with the comparison beneath at `data`. One line per metric, no
+stacked restatement.
+
+**Tables.** Mono `data` numerals, right-aligned. 2px ink rule under the header and
+above the total row; 0.5pt hairlines between rows; no zebra, no vertical rules.
+Header cells carry the actual window on a second line (`Last month / Jul 2026`).
+
+**No bars.** Health scores cluster between 95% and 100%, so a 0–100 bar renders every
+row as an identical full stub and encodes nothing. Magnitude is carried by the
+numeral, state by the rating chip, and direction by a signed change. An outlier is
+flagged by colouring the cell, not by drawing a shorter bar.
+
+**Charts.** Line, bar, grouped bar. Value-axis gridlines only, rounded tick values, no
+chart junk. Grouped series differ in luminance as well as hue so the pair survives
+greyscale. Vector wherever the format permits.
+
+**Notes.** Interpretation sits under its table or chart at `section-note`, behind a
+2px left rule. That is where a finding gets explained — never in the section label.
+
+**Key wins.** A short heading, two to three sentences, and the ticket links. No card,
+no fill; wins read as prose.
 
 ## Do's and Don'ts
 
-- Do treat colour as redundant encoding — every state also carries a label, sign
-  or shape.
-- Do use the `-dark` step for text on a tint.
-- Do use `tnum` levels for every figure in a column.
-- Do keep headings with their content, table headers with their first row, summary
-  rows with their body.
-- Do render charts and icons as vectors, and check the page in greyscale before
-  shipping a theme.
-- Don't introduce a hue that isn't a token — a third chart series comes from the
-  neutral ramp.
+- Do keep `h2` quiet and the figures loud. A section label is a signpost, not a headline.
+- Do give every section a scope note naming its window and basis.
+- Do treat colour as redundant encoding — every state also carries a label or sign.
+- Do use the `-dark` step of a ramp for text on its tint. Mid-tone on tint fails AA.
+- Do force lining figures and use `tnum` for any column of numbers.
+- Don't add a second typeface. Weight, size, tracking and case are the hierarchy.
+- Don't draw a bar for a value that can't span its scale.
 - Don't use `success` / `warning` / `error` decoratively or as an accent.
-- Don't exceed weight 700, or use more than two weights in a section.
-- Don't override individual type levels to fit content — cut content or move
-  `typeScale`.
-- Don't split a chart or a key win across pages, or use vertical table rules.
-- Don't rely on a glyph font, or communicate anything with a shadow.
+- Don't use zebra striping or vertical rules; hairlines and ink rules only.
+- Don't split a chart, a table row, or a key win across pages.
+- Don't communicate anything with a shadow, or depend on a glyph font for an icon.
 - Don't edit this file to brand a report. Use `DESIGN.override.md`.

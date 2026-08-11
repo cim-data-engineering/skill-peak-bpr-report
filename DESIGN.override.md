@@ -17,10 +17,8 @@ colors:
   primary-tint: "#e3edff"
 # Scales all thirteen type levels together. Range 0.9-1.1. Never edit levels.
 typeScale: 1.0
-# Inter throughout, matching cim.io. Requires font files in assets/fonts/ —
-# see Typography for the pagination consequence.
-fontFamilyHeading: "Inter, Arial, Helvetica, sans-serif"
-fontFamilyBody: "Inter, Arial, Helvetica, sans-serif"
+# Inter throughout, matching cim.io. Ship the font files in assets/fonts/.
+fontFamily: "Inter, Arial, Helvetica, sans-serif"
 spacing:
   page-size: A4
 components:
@@ -54,23 +52,15 @@ semantic slot is exactly what the lock exists to prevent.
 
 ## Typography
 
-**Inter throughout**, matching cim.io, which sets Inter for both headings and body
-with Arial as its fallback. This replaces the base's Cambria/Arial serif-sans
-pairing with a single family.
+**Inter throughout**, matching cim.io. One family, exactly like the base — only the
+family name changes. Hierarchy still comes from weight, size and tracking.
 
-Three consequences of the swap, accepted deliberately:
-
-- **Font files are required.** Inter is OFL-licensed, so ship `Inter-Regular`,
-  `-Medium`, `-SemiBold` and `-Bold` in `assets/fonts/`. Without them a renderer
-  falls back to Arial.
-- **Pagination differs from the base.** Inter is not metric-compatible with Arial,
-  so line breaks land in different places. That's fine — it just means CIM's
-  pagination is CIM's, and a missing-font fallback will re-flow.
-- **Narrative and data no longer separate by family.** The base leaned on the
-  serif-sans split to distinguish prose from figures; with one family that
-  distinction rests on size and weight alone. Headings stay at weight 700 as
-  locked, which reads heavier than the 500 cim.io uses on the web — correct for
-  print, where a heading competes with dense tabular matter rather than whitespace.
+- **Ship the font files.** Inter is OFL-licensed. Put Regular 400, SemiBold 600 and
+  Bold 700 in `assets/fonts/`; without them a renderer falls back to Arial and the
+  report re-flows, since Inter is not metric-compatible with Arial.
+- **Weights are the hierarchy.** 700 for the masthead title and figures, 600 for
+  section labels and totals, 400 for body and data. Don't add a second family to
+  create contrast the weights already provide.
 
 ## Do's and Don'ts
 
@@ -81,8 +71,7 @@ Three consequences of the swap, accepted deliberately:
 | `colors.primary` | Accent |
 | `colors.primary-dark` | Darker accent for text-on-fill |
 | `colors.primary-tint` | Light wash |
-| `fontFamilyHeading` | Whole-stack swap, four heading levels |
-| `fontFamilyBody` | Whole-stack swap, remaining nine levels |
+| `fontFamily` | Whole-stack swap. One family for every level |
 | `typeScale` | Single multiplier, 0.9–1.1 |
 | `spacing.page-size` | `A4` or `Letter` only |
 | `components.logo-lockup.src` | Partner logo path |
