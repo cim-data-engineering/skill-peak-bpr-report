@@ -3,3 +3,6 @@ reports/
 
 # Local render output — real site data, never commit.
 output/
+
+# macOS junk
+.DS_Store
