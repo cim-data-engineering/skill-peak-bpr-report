@@ -14,7 +14,10 @@ omitted:
 colors:
   primary: "#006cff"
   primary-dark: "#002455"
+  primary-deep: "#001633"
   primary-tint: "#e3edff"
+  secondary: "#80b5ff"
+  tertiary: "#9198ac"
 # Scales all thirteen type levels together. Range 0.9-1.1. Never edit levels.
 typeScale: 1.0
 # Inter throughout, matching cim.io. Ship the font files in assets/fonts/.
@@ -38,7 +41,10 @@ a good override: **short, and mostly colour.**
 
 - **`#006cff`** — CIM blue. Accent rule, score-bar fills, chart series 1, links.
 - **`#002455`** — CIM navy. Accent under text or holding a dark fill.
+- **`#001633`** — deepest navy, the masthead ground.
 - **`#e3edff`** — light wash for accent-tinted containers.
+- **`#80b5ff`** — light blue, second chart series. Clears CIM blue in luminance as well as hue, so a pair survives greyscale.
+- **`#9198ac`** — muted slate for supporting marks.
 
 Semantic ramp untouched, as required. CIM blue sits far from `success`, `warning`
 and `error`, so a delta or chip can't be confused with the accent.
@@ -70,7 +76,10 @@ family name changes. Hierarchy still comes from weight, size and tracking.
 | :-- | :---- |
 | `colors.primary` | Accent |
 | `colors.primary-dark` | Darker accent for text-on-fill |
+| `colors.primary-deep` | Masthead ground |
 | `colors.primary-tint` | Light wash |
+| `colors.secondary` | Second chart series |
+| `colors.tertiary` | Supporting marks |
 | `fontFamily` | Whole-stack swap. One family for every level |
 | `typeScale` | Single multiplier, 0.9–1.1 |
 | `spacing.page-size` | `A4` or `Letter` only |

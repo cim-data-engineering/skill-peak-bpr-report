@@ -16,6 +16,8 @@ colors:
   primary-deep: "#141a24"
   primary-200: "#9aa7bd"
   primary-tint: "#eef1f5"
+  secondary: "#6e8ca8"
+  tertiary: "#a9b4c0"
 
   # ---- Neutral ramp. Locked. ----
   white: "#ffffff"
@@ -45,10 +47,9 @@ colors:
   # ---- Surface roles ----
   surface: "{colors.white}"
   surface-sunken: "{colors.neutral-50}"
-  on-surface: "{colors.neutral-800}"
-  on-surface-strong: "{colors.neutral-900}"
-  on-surface-secondary: "{colors.neutral-700}"
-  on-surface-muted: "{colors.neutral-500}"
+  text-primary: "{colors.neutral-900}"
+  text-secondary: "{colors.neutral-700}"
+  text-tertiary: "{colors.neutral-500}"
   on-primary: "{colors.white}"
   outline: "{colors.neutral-200}"
   outline-strong: "{colors.neutral-300}"
@@ -63,8 +64,8 @@ colors:
   bar-track: "{colors.neutral-100}"
   bar-fill: "{colors.primary}"
   chart-series-1: "{colors.primary}"
-  chart-series-2: "{colors.neutral-300}"
-  chart-series-2-outline: "{colors.neutral-500}"
+  chart-series-2: "{colors.secondary}"
+  chart-series-2-outline: "{colors.primary-dark}"
   chart-grid: "{colors.neutral-100}"
   chart-axis: "{colors.neutral-400}"
   chart-label: "{colors.neutral-500}"
@@ -221,6 +222,9 @@ components:
   masthead-sub:
     typography: "{typography.display-sub}"
     textColor: "{colors.on-masthead-muted}"
+  masthead-partner:
+    typography: "{typography.meta-value}"
+    textColor: "{colors.on-masthead}"
   meta-key:
     typography: "{typography.meta-key}"
     textColor: "{colors.on-masthead-muted}"
@@ -237,25 +241,43 @@ components:
     textColor: "{colors.primary}"
   section-note:
     typography: "{typography.section-note}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   spec-key:
     typography: "{typography.meta-key}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   spec-value:
     typography: "{typography.spec-value}"
-    textColor: "{colors.on-surface-strong}"
+    textColor: "{colors.text-primary}"
   spec-unit:
     typography: "{typography.body-sm}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   figure:
     typography: "{typography.figure}"
-    textColor: "{colors.on-surface-strong}"
+    textColor: "{colors.text-primary}"
   figure-label:
     typography: "{typography.figure-label}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.text-secondary}"
   delta:
     typography: "{typography.data}"
-    textColor: "{colors.primary}"
+    textColor: "{colors.text-tertiary}"
+  delta-up:
+    typography: "{typography.data}"
+    textColor: "{colors.success-dark}"
+  delta-down:
+    typography: "{typography.data}"
+    textColor: "{colors.error-dark}"
+  delta-flat:
+    typography: "{typography.data}"
+    textColor: "{colors.text-tertiary}"
+  score-bar-track:
+    backgroundColor: "{colors.bar-track}"
+    height: "{spacing.bar-height}"
+    width: "{spacing.bar-width}"
+    rounded: "{rounded.full}"
+  score-bar-fill:
+    backgroundColor: "{colors.bar-fill}"
+    height: "{spacing.bar-height}"
+    rounded: "{rounded.full}"
   delta-warn:
     typography: "{typography.data}"
     textColor: "{colors.warning-dark}"
@@ -280,23 +302,23 @@ components:
     textColor: "{colors.neutral-600}"
   data-table-header:
     typography: "{typography.table-header}"
-    textColor: "{colors.on-surface-secondary}"
+    textColor: "{colors.text-secondary}"
   data-table-header-rule:
-    backgroundColor: "{colors.on-surface-strong}"
+    backgroundColor: "{colors.text-primary}"
     height: "{spacing.rule-ink}"
   data-table-cell:
     typography: "{typography.body-md}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.text-secondary}"
     padding: "{spacing.table-cell-y} {spacing.table-cell-x}"
   data-table-cell-numeric:
     typography: "{typography.data}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.text-secondary}"
   data-table-rule:
     backgroundColor: "{colors.hairline}"
     height: 0.5pt
   data-table-total-row:
     typography: "{typography.data-strong}"
-    textColor: "{colors.on-surface-strong}"
+    textColor: "{colors.text-primary}"
   data-flag:
     textColor: "{colors.warning-dark}"
     typography: "{typography.data-strong}"
@@ -308,7 +330,7 @@ components:
     typography: "{typography.data}"
   note:
     typography: "{typography.section-note}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
     padding: "{spacing.sm}"
   note-rule:
     backgroundColor: "{colors.outline}"
@@ -334,27 +356,27 @@ components:
     textColor: "{colors.chart-label}"
   legend-label:
     typography: "{typography.body-sm}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   win-heading:
     typography: "{typography.meta-value}"
-    textColor: "{colors.on-surface-strong}"
+    textColor: "{colors.text-primary}"
   win-body:
     typography: "{typography.body-md}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.text-secondary}"
   win-link:
     typography: "{typography.body-sm}"
     textColor: "{colors.primary-dark}"
   footnote:
     typography: "{typography.body-sm}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   page-footer:
     typography: "{typography.tag}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
   logo-lockup:
     height: 9mm
   footer-lockup:
     typography: "{typography.tag}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.text-tertiary}"
 
 ---
 
@@ -368,22 +390,23 @@ Brand-neutral by design — `colors.primary` is a placeholder, not an identity.
 
 ## Colors
 
-A cool neutral ramp, one accent, three locked semantic roles. Colour marks state
-and the accent; everything else is neutral.
+**Three brand steps and three text steps.** Everything else is neutral.
 
-- **`primary`** — accent rule, score-bar fills, chart series 1, links. The only
-  hue a partner replaces.
-- **Neutral ramp** — all structure. Body `neutral-800`, headings `neutral-900`,
-  table headers `neutral-700`, secondary `neutral-500`, hairlines `neutral-100`.
-- **`success` / `warning` / `error`** — state only. Locked: if the accent
-  collides with error, a red delta stops meaning anything.
+- **`primary`** — the accent. Section labels, chart series 1, links. The one hue a
+  partner replaces.
+- **`secondary`** — a lighter companion to the accent, used for the second chart
+  series so a pair reads apart in colour *and* luminance.
+- **`tertiary`** — a further-muted step for supporting marks and light fills.
+- **`text-primary` / `text-secondary` / `text-tertiary`** — headings and figures,
+  then body, then captions. Scope notes, deltas and comparisons are **tertiary**:
+  they are context for the figure, not competitors to it. Never set supporting text
+  in the accent — accent-coloured body text reads as a link and shouts louder than
+  the number it explains.
+- **`success` / `warning` / `error`** — state only, locked.
 
-**Colour is always redundant.** Chips carry a label, deltas carry a sign and a
-direction mark, chart series differ in luminance. Nothing is encoded by hue alone —
-that's what survives greyscale printing and colour-blind readers.
-
-**Contrast:** text on a tint uses the `-dark` step of that ramp, never the
-mid-tone. `success` on `success-tint` is 2.49:1 and fails AA.
+Colour is always redundant: chips carry a label, deltas a sign and a direction mark,
+chart series differing luminance. Text on a tint uses the `-dark` step of that ramp;
+a mid-tone on its own tint fails AA.
 
 ## Typography
 
@@ -460,10 +483,14 @@ stacked restatement.
 above the total row; 0.5pt hairlines between rows; no zebra, no vertical rules.
 Header cells carry the actual window on a second line (`Last month / Jul 2026`).
 
-**No bars.** Health scores cluster between 95% and 100%, so a 0–100 bar renders every
-row as an identical full stub and encodes nothing. Magnitude is carried by the
-numeral, state by the rating chip, and direction by a signed change. An outlier is
-flagged by colouring the cell, not by drawing a shorter bar.
+**Score bars.** A fixed track on a 0–100 scale with the value beside it, and the
+rating chip alongside. **Colour the rating, not the bar** — the fill is always
+`bar-fill`, so length and hue never compete to say the same thing. Counts stay plain
+numerals: a bar on an unbounded count implies a scale that doesn't exist.
+
+Note the honest limitation: health scores cluster between 95% and 100%, so bar
+lengths sit within a few pixels of each other. The chip and the signed change are
+what a reader actually discriminates on.
 
 **Charts.** Line, bar, grouped bar. Value-axis gridlines only, rounded tick values, no
 chart junk. Grouped series differ in luminance as well as hue so the pair survives
@@ -479,11 +506,12 @@ no fill; wins read as prose.
 
 - Do keep `h2` quiet and the figures loud. A section label is a signpost, not a headline.
 - Do give every section a scope note naming its window and basis.
+- Do set scope notes, deltas and comparisons in `text-tertiary`, never the accent.
 - Do treat colour as redundant encoding — every state also carries a label or sign.
 - Do use the `-dark` step of a ramp for text on its tint. Mid-tone on tint fails AA.
 - Do force lining figures and use `tnum` for any column of numbers.
 - Don't add a second typeface. Weight, size, tracking and case are the hierarchy.
-- Don't draw a bar for a value that can't span its scale.
+- Don't colour a score bar by rating — the chip carries state, the bar carries length.
 - Don't use `success` / `warning` / `error` decoratively or as an accent.
 - Don't use zebra striping or vertical rules; hairlines and ink rules only.
 - Don't split a chart, a table row, or a key win across pages.
