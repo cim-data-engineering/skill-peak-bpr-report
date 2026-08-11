@@ -89,9 +89,12 @@ Block: `bpr-metrics`
 | Display metric | Reference |
 | :---- | :---- |
 | Building size | Use sqm or sqft per region |
-| Equipment | Total equipment |
+| Equipment | All equipment, including equipment with no scored rule |
 | Sensors | Total sensors |
 | Rules | Total rules status running |
+
+The snapshot's site row counts only equipment carrying a scored rule, so it will be
+lower than this. Label both.
 
 ## Operational impact
 
@@ -109,6 +112,17 @@ Block: `bpr-impact`
 **Recovery rate** is alerts resolved in the period with fault status recovered,
 divided by all alerts resolved in the period. Filter for alerts with status closed
 and rules status running.
+
+**Median time to resolve** is the linked action ticket's creation to resolution.
+Not the alert ticket — alerts persist across re-faults, so their age measures
+ticket longevity. Not the alert's last fault transition either: it is a current
+attribute on a historical series and can post-date the resolution, giving a
+negative duration.
+
+Three sections count resolved work differently, so the totals will differ widely.
+Label each: this row counts alert tickets over 3 months filtered to rules running;
+the chart counts linked alerts over 6 months unfiltered; the leaderboard counts
+action tickets over 6 months.
 
 `MODEL.md` owns the labor cost formula, the labour rate, the priority
 frequencies, and both rating ramps. Generate the priority table, the benchmark
@@ -158,7 +172,8 @@ Block: `bpr-chart type=grouped-bar`, grouped by month.
 
 * **Raised**: actions created in the month. Count the alerts linked to each action, or 1 where an action has none, since work was still raised.
 * **Resolved**: actions resolved in the month, counted the same way.
-* **Exclude**: actions marked Not Doing from both series.
+* **Exclude**: actions marked Not Doing, and actions on equipment type BACER or
+  Bacer (System), from both series. BACER is platform health, not building work.
 
 **Notes**
 
@@ -186,7 +201,8 @@ Block: `bpr-table type=leaderboard`
 * Mark rank 1 as the leader. Nothing on 2 or 3
 * Close with a total row, held outside the rank
 * Include assignees with zero resolved but open actions
-* Exclude actions marked as Not Doing
+* Exclude actions marked as Not Doing, and actions on equipment type BACER or
+  Bacer (System) — platform health shouldn't credit a technician's score
 
 ## Key wins
 
@@ -207,6 +223,10 @@ change described by whoever made it.
 
 Exclude actions resolved by stopping, retuning or ignoring a rule, platform,
 integration or data mapping work, and actions marked as not doing.
+
+Also exclude actions where the alert was merely **explained** rather than fixed —
+attributed to planned maintenance, confirmed as intended operation, or checked with
+no change made. Nothing about the building changed, so there is no win.
 
 **Rules:**
 

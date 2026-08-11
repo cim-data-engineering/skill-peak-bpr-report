@@ -1,0 +1,5 @@
+# Generated reports contain real site data — never commit them.
+reports/
+
+# Partner font files
+assets/fonts/
