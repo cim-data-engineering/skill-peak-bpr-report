@@ -1,27 +1,42 @@
 ---
 name: skill-peak-bpr-report
 description: >
-  Generates a quarterly Building Performance Review (BPR) report for a Peak site:
+  Generates a quarterly Building Performance Review (BPR) report for a PEAK site:
   analytics overview, operational impact with modelled labor cost avoided,
   equipment health snapshot and monthly trends, alerts raised vs resolved,
-  assignee leaderboard, and key wins. Use when the user asks for a "BPR",
-  a "quarterly building performance review", a "quarterly site report", or
-  otherwise wants a client-facing quarterly summary of a building's FDD
-  performance for a facilities manager or building owner.
+  assignee leaderboard, and key wins. Invoke explicitly with
+  /skill-peak-bpr-report.
+disable-model-invocation: true
 ---
 
 # Quarterly Building Performance Review
 
 ## Sections
 
-1. [Report title](#report-title)
-2. [Analytics overview](#analytics-overview)
-3. [Operational impact](#operational-impact)
-4. [Equipment health snapshot](#equipment-health-snapshot)
-5. [Monthly equipment health](#monthly-equipment-health)
-6. [Alerts raised vs resolved](#alerts-raised-vs-resolved)
-7. [Assignee leaderboard](#assignee-leaderboard)
-8. [Key wins](#key-wins)
+1. [Before you start](#before-you-start)
+2. [Report title](#report-title)
+3. [Analytics overview](#analytics-overview)
+4. [Operational impact](#operational-impact)
+5. [Equipment health snapshot](#equipment-health-snapshot)
+6. [Monthly equipment health](#monthly-equipment-health)
+7. [Alerts raised vs resolved](#alerts-raised-vs-resolved)
+8. [Assignee leaderboard](#assignee-leaderboard)
+9. [Key wins](#key-wins)
+
+## Before you start
+
+Ask the user for the report attribution before pulling any data or generating
+any section. Do not guess these, do not infer them from the site record, and do
+not proceed with placeholders.
+
+| Input | Used in |
+| :---- | :---- |
+| Partner company name | Report title byline |
+| Partner service name | Report title byline |
+
+* Ask in a single question with both fields. Use AskUserQuestion where available.
+* If the user has not named the site, ask for that in the same turn.
+* Wait for the answer. Only then start the report.
 
 ## Report title
 
